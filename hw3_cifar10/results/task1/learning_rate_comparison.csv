@@ -1,0 +1,4 @@
+Learning Rate,MLP Validation Accuracy,CNN Validation Accuracy
+0.0001,0.4012,0.4888
+0.001,0.4221,0.6339
+0.01,0.3367,0.1006

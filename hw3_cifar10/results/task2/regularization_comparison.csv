@@ -1,0 +1,4 @@
+Model,Best Epoch,Best Val Accuracy (%),Val Loss at Best Accuracy,Train Accuracy (%)
+Baseline,5,74.02,0.7554008409500123,79.765
+Dropout,8,76.3,0.7550016509532929,84.57249999999999
+Weight Decay,5,73.32,0.777178913116455,79.85
