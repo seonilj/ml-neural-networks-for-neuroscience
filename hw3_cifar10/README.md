@@ -1,4 +1,4 @@
-# MLNN Assignment 3 – CIFAR-10
+# MLNN Assignment 3: CIFAR-10
 
 ## Overview
 
@@ -12,16 +12,16 @@ This project explores neural network approaches for CIFAR-10 image classificatio
 
 ## Tasks
 
-### Task 1 – CNN vs. MLP
+### Task 1: CNN vs. MLP
 Comparison of CNN and MLP architectures in classification performance, model complexity, and computational efficiency.
 
-### Task 2 – Overfitting Analysis
+### Task 2: Overfitting Analysis
 Investigation of overfitting and comparison of dropout and weight decay.
 
-### Task 3 – Data Augmentation
+### Task 3: Data Augmentation
 Evaluation of image augmentation techniques and their effects on CNN performance.
 
-### Task 4 – Feature Consistency
+### Task 4: Feature Consistency
 Exploration of feature consistency between original and augmented image representations.
 
 ## Requirements

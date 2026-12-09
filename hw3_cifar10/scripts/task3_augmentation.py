@@ -251,7 +251,7 @@ plt.close()
 print("\nTest comparison:")
 print(comparison_df.round(3).to_string(index=False))
 
-print("\nTask 3 outputs saved to:", OUTPUT_DIR)
+# print("\nTask 3 outputs saved to:", OUTPUT_DIR)
 print("Generated files:")
 for file in sorted(OUTPUT_DIR.iterdir()):
     print(file.name)
