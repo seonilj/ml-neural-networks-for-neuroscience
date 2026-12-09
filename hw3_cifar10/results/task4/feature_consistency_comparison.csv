@@ -1,0 +1,3 @@
+Model,Original Test Accuracy (%),Augmented Test Accuracy (%),Performance Drop (percentage points)
+Baseline CNN,70.63000000000001,32.74,37.89000000000001
+Feature Consistency CNN,75.48,47.199999999999996,28.28000000000001
