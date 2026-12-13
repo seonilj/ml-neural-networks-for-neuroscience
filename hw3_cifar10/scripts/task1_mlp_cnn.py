@@ -13,6 +13,17 @@ from pathlib import Path
 from torchvision import datasets, transforms
 from torch.utils.data import DataLoader
 
+import random
+
+# Set random seeds for reproducibility
+SEED = 1
+
+random.seed(SEED)
+np.random.seed(SEED)
+torch.manual_seed(SEED)
+
+if torch.cuda.is_available():
+    torch.cuda.manual_seed_all(SEED)
 
 # Set project paths
 PROJECT_DIR = Path(__file__).resolve().parent.parent
@@ -116,19 +127,24 @@ for model_name in ["mlp", "cnn"]:
 
     fig, axes = plt.subplots(1, 2, figsize=(12, 4))
 
-    axes[0].plot(history["train_loss"], label="Train")
-    axes[0].plot(history["val_loss"], label="Validation")
+    epochs = range(1, len(history["train_loss"]) + 1)
+
+    axes[0].plot(epochs, history["train_loss"], label="Train")
+    axes[0].plot(epochs, history["val_loss"], label="Validation")
     axes[0].set_title(f"{model_name.upper()} Loss")
     axes[0].set_xlabel("Epoch")
     axes[0].set_ylabel("Loss")
     axes[0].legend()
 
-    axes[1].plot(history["train_acc"], label="Train")
-    axes[1].plot(history["val_acc"], label="Validation")
+    axes[1].plot(epochs, history["train_acc"], label="Train")
+    axes[1].plot(epochs, history["val_acc"], label="Validation")
     axes[1].set_title(f"{model_name.upper()} Accuracy")
     axes[1].set_xlabel("Epoch")
     axes[1].set_ylabel("Accuracy")
     axes[1].legend()
+
+    for ax in axes:
+      ax.set_xticks(list(epochs))
 
     plt.tight_layout()
     plt.savefig(RESULT_DIR / f"{model_name}_training.png", dpi=300)
@@ -252,5 +268,3 @@ print(efficiency.to_string(index=False))
 
 print("\nCross-validation comparison:")
 print(cv_results.to_string(index=False))
-
-# print("\nTask 1 outputs saved to:", RESULT_DIR)

@@ -12,6 +12,19 @@ from torchvision.transforms import InterpolationMode
 from torch.utils.data import DataLoader
 from sklearn.metrics import confusion_matrix, ConfusionMatrixDisplay
 
+import random
+import numpy as np
+
+# Set random seeds for reproducibility
+SEED = 1
+
+random.seed(SEED)
+np.random.seed(SEED)
+torch.manual_seed(SEED)
+
+if torch.cuda.is_available():
+    torch.cuda.manual_seed_all(SEED)
+
 PROJECT_DIR = Path(__file__).resolve().parent.parent
 CHECKPOINT_PATH = PROJECT_DIR / "checkpoints" / "task3_augmentation_results.pth"
 TASK1_CHECKPOINT_PATH = PROJECT_DIR / "checkpoints" / "task1_models_results.pth"
@@ -160,19 +173,24 @@ comparison_df.to_csv(
 # Plot augmented CNN training history
 fig, axes = plt.subplots(1, 2, figsize=(12, 4))
 
-axes[0].plot(augmented_history["train_loss"], label="Train")
-axes[0].plot(augmented_history["val_loss"], label="Validation")
+epochs = range(1, len(augmented_history["train_loss"]) + 1)
+
+axes[0].plot(epochs, augmented_history["train_loss"], label="Train")
+axes[0].plot(epochs, augmented_history["val_loss"], label="Validation")
 axes[0].set_title("Augmented CNN Loss")
 axes[0].set_xlabel("Epoch")
 axes[0].set_ylabel("Loss")
 axes[0].legend()
 
-axes[1].plot(augmented_history["train_acc"], label="Train")
-axes[1].plot(augmented_history["val_acc"], label="Validation")
+axes[1].plot(epochs, augmented_history["train_acc"], label="Train")
+axes[1].plot(epochs, augmented_history["val_acc"], label="Validation")
 axes[1].set_title("Augmented CNN Accuracy")
 axes[1].set_xlabel("Epoch")
 axes[1].set_ylabel("Accuracy")
 axes[1].legend()
+
+for ax in axes:
+    ax.set_xticks(list(epochs))
 
 plt.tight_layout()
 plt.savefig(OUTPUT_DIR / "augmented_training_curves.png", dpi=300)

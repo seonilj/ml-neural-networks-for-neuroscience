@@ -7,6 +7,19 @@ import torch.nn as nn
 import pandas as pd
 import matplotlib.pyplot as plt
 
+import random
+import numpy as np
+
+# Set random seeds for reproducibility
+SEED = 1
+
+random.seed(SEED)
+np.random.seed(SEED)
+torch.manual_seed(SEED)
+
+if torch.cuda.is_available():
+    torch.cuda.manual_seed_all(SEED)
+
 PROJECT_DIR = Path(__file__).resolve().parent.parent
 CHECKPOINT_PATH = PROJECT_DIR / "checkpoints" / "task2_models_results.pth"
 OUTPUT_DIR = PROJECT_DIR / "results" / "task2"
@@ -146,19 +159,24 @@ comparison_df.to_csv(OUTPUT_DIR / "regularization_comparison.csv", index=False)
 # Plot validation loss and accuracy for all methods
 fig, axes = plt.subplots(1, 2, figsize=(12, 4))
 
-for name, history in histories.items():
-    axes[0].plot(history["val_loss"], label=name)
-    axes[1].plot(history["val_acc"], label=name)
+epochs = range(1, len(large_history["train_loss"]) + 1)
 
-axes[0].set_title("Validation Loss Comparison")
+axes[0].plot(epochs, large_history["train_loss"], label="Train")
+axes[0].plot(epochs, large_history["val_loss"], label="Validation")
+axes[0].set_title("Baseline CNN Loss")
 axes[0].set_xlabel("Epoch")
 axes[0].set_ylabel("Loss")
 axes[0].legend()
 
-axes[1].set_title("Validation Accuracy Comparison")
+axes[1].plot(epochs, large_history["train_acc"], label="Train")
+axes[1].plot(epochs, large_history["val_acc"], label="Validation")
+axes[1].set_title("Baseline CNN Accuracy")
 axes[1].set_xlabel("Epoch")
 axes[1].set_ylabel("Accuracy")
 axes[1].legend()
+
+for ax in axes:
+    ax.set_xticks(list(epochs))
 
 plt.tight_layout()
 plt.savefig(OUTPUT_DIR / "regularization_comparison.png", dpi=300)

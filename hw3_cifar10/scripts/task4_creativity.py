@@ -11,6 +11,18 @@ from pathlib import Path
 from torchvision import datasets, transforms
 from torch.utils.data import DataLoader
 
+import random
+import numpy as np
+
+# Set random seeds for reproducibility
+SEED = 1
+
+random.seed(SEED)
+np.random.seed(SEED)
+torch.manual_seed(SEED)
+
+if torch.cuda.is_available():
+    torch.cuda.manual_seed_all(SEED)
 
 # Set project paths
 PROJECT_DIR = Path(__file__).resolve().parent.parent
@@ -109,12 +121,10 @@ original_transform = transforms.ToTensor()
 augmentation_transform = transforms.Compose([
     transforms.RandomCrop(32, padding=4),
     transforms.RandomHorizontalFlip(p=0.5),
-    transforms.RandomVerticalFlip(p=0.5),
     transforms.RandomRotation(15),
     transforms.RandomResizedCrop(32, scale=(0.8, 1.0)),
     transforms.ToTensor()
 ])
-
 
 # Create test datasets and loaders
 original_dataset = datasets.CIFAR10(
@@ -129,6 +139,19 @@ augmented_dataset = datasets.CIFAR10(
     train=False,
     download=False,
     transform=augmentation_transform
+    )
+
+# Build ONE fixed augmented test set
+torch.manual_seed(123)
+
+imgs, labels = zip(
+    *[augmented_dataset[i]
+      for i in range(len(augmented_dataset))]
+)
+
+fixed_aug = torch.utils.data.TensorDataset(
+    torch.stack(imgs),
+    torch.tensor(labels)
 )
 
 original_loader = DataLoader(
@@ -139,12 +162,9 @@ original_loader = DataLoader(
 )
 
 augmented_loader = DataLoader(
-    augmented_dataset,
-    batch_size=128,
-    shuffle=False,
-    num_workers=2
-)
-
+    fixed_aug,
+    batch_size=128,shuffle=False
+    )
 
 # Evaluate both models on the same input batches
 def compare_models(loader):
